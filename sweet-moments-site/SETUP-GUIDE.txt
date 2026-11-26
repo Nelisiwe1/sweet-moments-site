@@ -1,0 +1,66 @@
+SWEET MOMENTS — CONNECTING THE BACKEND
+=======================================
+
+What's in this folder
+---------------------
+index.html, styles.css, app.js   Your public website
+admin.html, admin.css, admin.js  Your private order dashboard (yoursite/admin.html)
+config.js                        Where you paste your Supabase details (step 4)
+backend/setup.sql                Creates the database (step 2)
+images/                          Photos
+
+How it works
+------------
+Customers send pre-orders, questions and waitlist sign-ups. They are saved
+in your own Supabase database. Each pre-order gets a reference like SM-4F2A9C.
+You sign in at yoursite/admin.html to see everything, change the status
+(New > Confirmed > Paid > Ready > Completed), add a price and private notes,
+and reply on WhatsApp with one tap.
+
+Visitors can only SEND. Nobody but you can read the orders.
+
+
+1. Create your free Supabase project (about 3 minutes)
+   - Go to supabase.com and sign up.
+   - New project > name it "sweet-moments" > set a database password
+     (save it somewhere safe) > choose the region closest to you > Create.
+
+2. Create the database
+   - Open backend/setup.sql in Notepad.
+   - On the LAST line, replace YOUR-EMAIL@example.com with the email you
+     will use to sign in to your dashboard.
+   - In Supabase: SQL Editor > New query > paste the whole file > Run.
+     You should see "Success. No rows returned".
+
+3. Create your dashboard login
+   - In Supabase: Authentication > Users > Add user > Create new user.
+   - Use the SAME email as step 2, choose a password, and tick
+     "Auto Confirm User".
+   - Recommended: Authentication > Sign In / Providers > turn OFF
+     "Allow new users to sign up". (Your data is protected either way,
+     but this keeps strangers from creating accounts.)
+
+4. Connect the website
+   - In Supabase: Project Settings > API Keys (or Data API). Copy:
+       Project URL          e.g. https://abcdefghijk.supabase.co
+       Publishable key      starts with sb_publishable_  (or the "anon public" key)
+   - Open config.js in Notepad and paste them between the quotes. Save.
+   - NEVER paste the "secret" or "service_role" key anywhere on the site.
+
+5. Upload to Netlify
+   - Drag the whole sweet-moments-site folder onto your Netlify site's
+     Deploys page (or app.netlify.com/drop for a new site).
+
+6. Test it
+   - Open your site, add a treat, send a pre-order with your own details.
+   - Open yoursite/admin.html, sign in, and you'll see it.
+
+Optional: email alerts
+   The site also copies each order to Netlify Forms. In Netlify:
+   Forms > Enable form detection, then Project configuration > Notifications >
+   Emails > "New form submission" with your email. You'll get an email each
+   time an order or question comes in.
+
+Adding another person to the dashboard
+   Add them as a user (step 3), then in the SQL Editor run:
+   insert into public.admins (email) values ('their@email.com');

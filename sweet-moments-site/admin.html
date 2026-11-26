@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sweet Moments Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234a1428'/%3E%3Cpath d='M32 50S14 39 14 26c0-6 4-10 9-10 4 0 7 2 9 6 2-4 5-6 9-6 5 0 9 4 9 10 0 13-18 24-18 24z' fill='%23f7d9e1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<!--BODY-START-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></g></symbol>
+</svg>
+
+<!-- ============ Sign in ============ -->
+<main class="login-screen" id="login-screen" hidden>
+  <div class="login-card">
+    <p class="a-logo">Sweet Moments</p>
+    <p class="a-sub">Orders &amp; enquiries</p>
+    <div class="setup-note" id="setup-note" hidden>
+      <b>Backend not connected yet.</b>
+      <p>Add your Supabase project URL and key to <code>config.js</code>, then upload the site again.</p>
+    </div>
+    <form class="form" id="login-form" novalidate>
+      <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+      <p class="err" id="l-err" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" id="l-submit">Sign in</button>
+    </form>
+  </div>
+</main>
+
+<!-- ============ Dashboard ============ -->
+<div id="app" hidden>
+  <header class="a-header">
+    <div class="a-bar">
+      <div class="a-brand"><span class="a-logo">Sweet Moments</span><span class="a-tagline">Admin</span></div>
+      <div class="a-tabs" role="tablist" aria-label="Sections">
+        <button class="a-tab" role="tab" type="button" id="tab-orders" aria-selected="true">Orders <span class="a-count" id="count-new" hidden></span></button>
+        <button class="a-tab" role="tab" type="button" id="tab-waitlist" aria-selected="false">Waitlist</button>
+      </div>
+      <div class="a-actions">
+        <span class="a-updated" id="updated"></span>
+        <button class="icon-btn" type="button" id="refresh" aria-label="Refresh"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
+        <button class="btn btn-ghost btn-sm" type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="a-main">
+    <p class="a-banner" id="banner" role="alert" hidden></p>
+
+    <!-- Orders -->
+    <section id="view-orders">
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search orders</span><input id="f-search" type="search" placeholder="Search name, reference, phone"></label>
+        <label class="sel"><span class="sr">Type</span><select id="f-kind"><option value="">All types</option><option value="preorder">Pre-orders</option><option value="enquiry">Enquiries</option></select></label>
+        <label class="sel"><span class="sr">Sort</span><select id="f-sort"><option value="new">Newest first</option><option value="due">Date needed (soonest)</option></select></label>
+      </div>
+      <div class="status-chips" id="f-status" role="group" aria-label="Filter by status"></div>
+      <div class="o-list" id="o-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Waitlist -->
+    <section id="view-waitlist" hidden>
+      <div class="wl-head">
+        <h2><span id="wl-total">0</span> people waiting</h2>
+        <div class="wl-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="wl-copy">Copy all contacts</button>
+          <button class="btn btn-primary btn-sm" type="button" id="wl-csv">Download CSV</button>
+        </div>
+      </div>
+      <div class="wl-list" id="wl-list"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Order detail -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer od" id="od" aria-label="Order details" aria-hidden="true">
+  <header>
+    <div><h3 id="od-ref">SM-</h3><p class="od-meta" id="od-meta"></p></div>
+    <button class="icon-btn" type="button" id="od-close" aria-label="Close order details"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+  <div class="d-body" id="od-body"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span></div>
+<!--BODY-END-->
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
